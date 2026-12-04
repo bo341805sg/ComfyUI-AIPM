@@ -4,7 +4,7 @@ description: Compile approved MiniMax H3 segments using the selected multimodal,
 ---
 # MiniMax H3 segment compiler
 
-Revision 2026-11-01.3. The caller owns mode, duration, active references, language and output schema. Compile the current approved segment. Do not re-plan other segments, invoke tools, add assets or change workflow settings. References and the selected example are appended by the runtime, not fetched by the language model.
+Revision 2026-12-04.1. The caller owns mode, duration, active references, language and output schema. Compile the current approved segment. Do not re-plan other segments, invoke tools, add assets or change workflow settings. References and the selected example are appended by the runtime, not fetched by the language model.
 
 ## Decide before writing
 
@@ -95,6 +95,8 @@ The official guide recommends English machine descriptions with original-languag
 ## Runtime routing and examples
 
 The runtime appends one of [multimodal](references/official-ref2va.md), [official Base/endpoints](references/official-base.md), or [local multi-keyframe](references/local-keyframe.md). It appends at most one relevant example: [requested group speech](examples/group-dialogue.md), [multi-person interaction](examples/multi-person.md), [motion-context continuation](examples/continuation.md), [nonverbal performance](examples/vocal-performance.md), [dialogue](examples/dialogue.md), [voice](examples/voice-reference.md), [action/handoff](examples/action.md), [requested cut continuity](examples/continuity.md), [product text](examples/product.md), [endpoints](examples/endpoints.md), [keyframes](examples/keyframe.md). Learn organization, not its words, genre, assets or timing.
+
+For Ref2VA, keep the reference asset's clock, the current output segment's clock, and the whole timeline's clock separate. Follow the appended Ref2VA rule for source ranges.
 
 Official published single-output duration is 4–15 seconds. Follow the actual local caller value, while distinguishing local experiments from official validation. SelfLift, sparse attention, latent upscaling, LoRA strength, steps and frame rounding belong to the workflow, not the H3 machine prompt. Do not call them official H3-Regenerate-2K.
 
